@@ -184,6 +184,12 @@ dialog .btnrow{margin-top:12px}
   <div class="hint" style="padding:0 18px 0 60px;margin:2px 0 0">✂ Hapus SATU rekod = ✕ pada baris (tekan 2 kali) · 🗑 Hapus SEMUA = Kosongkan (tekan 2 kali) — sandar dulu jika perlu</div>
   <div class="note" id="auditNote" hidden></div>
 
+  <div class="card" style="margin-top:10px"><small>🔍 CARIK / TAPIS</small>
+   <div class="btnrow"><input id="tapisQ" placeholder="butiran / nama / kategori…" style="flex:1;min-width:120px"></div>
+   <div class="btnrow"><select id="tapisKategori" style="flex:1;min-width:120px"><option value="">Semua kategori</option></select><button type="button" class="alt" id="btnPandang">👁 Sandaran lama</button></div>
+   <div class="btnrow"><input type="date" id="tapisDari" style="flex:1" title="dari"><input type="date" id="tapisHingga" style="flex:1" title="hingga"><button type="button" class="minibtn" id="tapisBersih">✕ Bersih</button></div>
+   <div class="hint" id="tapisMsg">Kosongkan carian = semua rekod.</div>
+  </div>
   <div class="tscroll"><table id="jPaparan">
     <thead><tr><th>TARIKH</th><th>BUTIRAN</th><th style="text-align:right">MASUK</th><th style="text-align:right">KELUAR</th><th style="text-align:right">BAKI</th><th>STATUS</th><th></th></tr></thead>
     <tbody id="tbody"></tbody>
@@ -226,12 +232,14 @@ dialog .btnrow{margin-top:12px}
     <div class="btnrow"><button type="submit" class="primary">＋ Simpan rekod</button><button type="button" class="alt" id="btnHutangCSV">⬇ CSV hutang</button></div>
     <div class="hint">Bayar bertambah-tambah (sebahagian → lunas). Setiap bayaran turut <b>jana rekod tunai automatik</b> dalam buku utama — melalui kelulusan biasa (had1/pending).</div>
   </form>
+  <div class="card" style="margin-top:10px"><small>🔍 CARIK (nama)</small><input id="hCarik" placeholder="cth: hussin — kosong = semua" style="width:100%"><div class="hint" id="hCarikMsg"></div></div>
   <div class="card"><small>SENARAI REKOD (terbaru dulu)</small><div id="hSenarai"></div></div>
 </section>
 <dialog id="dlgBayar" aria-labelledby="hBayarT"><h3 id="hBayarT" style="margin:0 0 4px">💵 Bayar — <span id="hBayarNama"></span></h3><p class="hint" style="margin:4px 0">Baki <b id="hBayarBaki"></b>. Bayaran <b>piutang</b> jana rekod MASUK; bayaran <b>hutang</b> jana rekod KELUAR dalam buku tunai.</p><input type="hidden" id="hBayarId"><label><small>AMAUN (RM)</small><input id="hBayarAmaun" type="number" step="0.01" min="0" inputmode="decimal" style="width:100%"></label><label><small>TARIKH</small><input id="hBayarTarikh" type="date" style="width:100%"></label><div class="btnrow"><button type="button" class="primary" id="btnBayarOK">Bayar + jana rekod tunai</button><button type="button" class="alt" id="btnBayarBatal">Batal</button></div><div class="hint" id="hBayarMsg"></div></dialog>
 <dialog id="dlgPenyata" aria-labelledby="penyataT"><h3 id="penyataT" style="margin:0 0 4px">📋 Penyata — <span id="penyataNama"></span></h3><textarea id="penyataTxt" rows="6" style="width:100%"></textarea><div class="btnrow"><button type="button" class="primary" id="btnSalin">📋 Salin (WhatsApp)</button><button type="button" class="alt" id="btnPenyataTutup">Tutup</button></div><div class="hint" id="penyataMsg">Salin dan tampal dalam WhatsApp.</div></dialog>
 <footer>TR Market · Telaga Rahmat v4.8 (Buku Hutang termasuk) — data dalam · kunci PIN AES-256 · fon tulisan tangan peranti anda (localStorage), tiada pihak ketiga. 🛡 Sahkan = audit integriti buku. Bundaran 5-sen tunai ikut BNM. Sandarkan (⬇) secara berkala.</footer>
 
+<dialog id="dlgPandang" aria-labelledby="pandangT"><h3 id="pandangT" style="margin:0 0 4px">👁 Pandang sandaran (baca sahaja)</h3><p class="hint" style="margin:4px 0">Cari dalam fail sandaran lama — rekod lama TIDAK masuk buku hidup. Tiada tulisan langsung.</p><input type="file" id="pandangFail" accept="application/json,.json" style="width:100%"><input id="pandangCari" placeholder="carik: butiran / kategori / nama…" style="width:100%;margin:6px 0"><textarea id="pandangTxt" rows="10" readonly style="width:100%"></textarea><div class="btnrow"><button type="button" class="alt" id="btnPandangTutup">Tutup</button></div><div class="hint" id="pandangMsg"></div></dialog>
 <dialog id="dlgLulus" aria-labelledby="dlgTajuk"></dialog>
 <dialog id="dlgKunci" aria-labelledby="dlgKunciT"><h3 id="dlgKunciT" style="margin:0 0 4px">🔒 Buku terkunci</h3><p class="hint" style="margin:4px 0">Masukkan PIN untuk buka buku ini.</p><input type="password" id="pinBuka" placeholder="PIN" maxlength="32" autocomplete="current-password" style="width:100%"><div class="btnrow"><button type="button" class="primary" id="btnBuka">Buka buku</button></div><div class="hint" id="bukaMsg"></div><div style="margin-top:10px;border-top:1px dashed #b9a06a;padding-top:8px"><div class="hint" style="margin:0 0 6px"><b>Lupa PIN?</b> Data disulitkan — tiada jalan lain baca tanpa PIN. Ada sandaran JSON? Pulih akan <b>ganti data terkunci &amp; buka kunci</b> (pasang PIN baru selepas masuk). Tiada sandaran? Kosongkan &amp; mula baharu.</div><div class="btnrow"><button type="button" class="primary" id="btnPulihKunci">⬆ Pulih sandaran &amp; buka</button><button type="button" class="danger holdbtn" id="btnKosongKunci"><span>Kosongkan &amp; buka (2 tap)</span></button></div></div></dialog>
 <script>
@@ -344,6 +352,10 @@ async function tulisKunci(){
 var rekod=[];
 var filterBulan='semua';
 function bulanOf(t){return (t||'').slice(0,7)}
+function tapisBaca(){function g(id){var e=document.getElementById(id);return e?e.value:''}return {q:g('tapisQ'),kg:g('tapisKategori'),dari:g('tapisDari'),hingga:g('tapisHingga')}}
+function rekodTapis(o){o=o||{};var q=(o.q||'').trim().toLowerCase(),kg=(o.kg||'').trim().toLowerCase(),dari=o.dari||'',hingga=o.hingga||'';if(!q&&!kg&&!dari&&!hingga)return rekod.slice();
+ return rekod.filter(function(x){if(kg&&(x.kategori||'').toLowerCase()!==kg)return false;if(q&&(((x.butiran||'')+' '+(x.kategori||'')+' '+(x.pemohon||'')).toLowerCase().indexOf(q)<0))return false;if(dari&&(x.tarikh||'')<dari)return false;if(hingga&&(x.tarikh||'')>hingga)return false;return true})}
+var pandangData=null;
 function senaraikan(){return rekod.slice().sort(function(a,b){return a.tarikh===b.tarikh?(a.id<b.id?1:-1):(a.tarikh<b.tarikh?1:-1)})}
 function statusOf(x){return x.status||'ok'}
 function diluluskan(x){return statusOf(x)==='ok'}
@@ -352,8 +364,10 @@ function jumlahSemua(r){var m=0,k=0;r.forEach(function(x){m+=x.masuk||0;k+=x.kel
 function bilangPending(){return rekod.filter(function(x){return statusOf(x)==='pending'}).length}
 function papar(){
   var tb=$('tbody');tb.textContent='';
-  var senaraiPenuh=senaraikan().filter(function(x){return filterBulan==='semua'||bulanOf(x.tarikh)===filterBulan});
+  var kSel=document.getElementById('tapisKategori');if(kSel){var cur=kSel.value;while(kSel.firstChild)kSel.removeChild(kSel.firstChild);var o0=document.createElement('option');o0.value='';o0.textContent='Semua kategori';kSel.appendChild(o0);var ks=[];rekod.forEach(function(x){if(x.kategori&&ks.indexOf(x.kategori)<0)ks.push(x.kategori)});ks.sort();ks.forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=k;if(k===cur)o.selected=true;kSel.appendChild(o)})}
+  var senaraiPenuh=rekodTapis(tapisBaca()).filter(function(x){return filterBulan==='semua'||bulanOf(x.tarikh)===filterBulan});
   var senarai=senaraiPenuh.slice(0,200);   // papar 200 terkini sahaja (DOM kekal laju)
+  var tMsg=document.getElementById('tapisMsg');if(tMsg)tMsg.textContent='Tapis: '+senaraiPenuh.length+' / '+rekod.length+' rekod · dipapar '+senarai.length;
   // baki berjalan eksak: dari terbaharu ke terlama (tiada double-count)
   var byId={}; var berjalan=jumlah(rekod).baki;
   senaraikan().forEach(function(x){ byId[x.id]=berjalan; if(diluluskan(x)) berjalan-=(x.masuk||0)-(x.keluar||0); });
@@ -754,6 +768,15 @@ function hutangNama(){var m={},a=[];hutang.forEach(function(e){if(e.nama&&!m[e.n
 function bakiNama(n){var t=0;hutang.forEach(function(e){if(e.nama===n){var b=bakiOf(e);if(b>0.004)t+=b}});return Math.round(t*100)/100}
 function hutangIkhtisar(){var pi=0,hu=0,np=0,nh=0;hutang.forEach(function(e){var b=bakiOf(e);if(b<=0.004)return;if(e.jenis==='piutang'){pi+=b;np++}else{hu+=b;nh++}});return {piutang:Math.round(pi*100)/100,hutang:Math.round(hu*100)/100,np:np,nh:nh}}
 function hutangTop(){var m={};hutang.forEach(function(e){var b=bakiOf(e);if(b<=0.004)return;m[e.nama]=(m[e.nama]||0)+b});return Object.keys(m).map(function(k){return {nama:k,baki:Math.round(m[k]*100)/100}}).sort(function(a,b){return b.baki-a.baki}).slice(0,5)}
+function hutangCari(q){q=(q||'').trim().toLowerCase();if(!q)return hutang.slice();return hutang.filter(function(e){return ((e.nama||'')+' '+(e.butiran||'')).toLowerCase().indexOf(q)>=0})}
+function pandangBuka(txt){var o;try{o=JSON.parse(txt)}catch(e){return {ok:false,ralat:'Fail bukan JSON sah'}}if(!o||typeof o!=='object'||!Array.isArray(o.rekod))return {ok:false,ralat:'Bukan fail sandaran buku555 (tiada senarai rekod)'};return {ok:true,nrekod:o.rekod.length,nhutang:Array.isArray(o.hutang)?o.hutang.length:0,peranti:o.peranti||'—',rekod:o.rekod,hutang:Array.isArray(o.hutang)?o.hutang:[]}}
+function pandangTeks(p,q){q=(q||'').trim().toLowerCase();var rows=(p.rekod||[]).filter(function(x){return !q||(((x.butiran||'')+' '+(x.kategori||'')+' '+(x.pemohon||'')).toLowerCase().indexOf(q)>=0)});
+ rows.sort(function(a,b){return (a.tarikh||'')===(b.tarikh||'')?((a.id||'')<(b.id||'')?1:-1):((a.tarikh||'')<(b.tarikh||'')?1:-1)});
+ var masuk=0,keluar=0;rows.forEach(function(x){masuk+=x.masuk||0;keluar+=x.keluar||0});
+ var out=['👁 PANDANG SANDARAN — baca sahaja','Fail: '+p.nrekod+' rekod · '+p.nhutang+' hutang · peranti: '+p.peranti,q?('Cari "'+q+'" → '+rows.length+' padanan'):'Semua rekod (terbaru dulu, papar 200)',''];
+ rows.slice(0,200).forEach(function(x){out.push(tarikhPapar(x.tarikh)+' · '+(x.butiran||'—')+' ['+(x.kategori||'—')+']'+(x.masuk?' · masuk '+rm2(x.masuk):'')+(x.keluar?' · keluar '+rm2(x.keluar):''))});
+ if(rows.length>200)out.push('… +'+(rows.length-200)+' lagi — sempitkan carian');
+ out.push('','JUMLAH paparan: masuk '+rm2(masuk)+' · keluar '+rm2(keluar));return out.join('\n')}
 function penyataText(nama){var es=hutang.filter(function(e){return e.nama===nama});if(!es.length)return '';var bp=0,bh=0,ak='';es.forEach(function(e){var b=bakiOf(e);if(b>0.004){if(e.jenis==='piutang')bp+=b;else bh+=b;if(e.tarikh>ak)ak=e.tarikh}});
  bp=Math.round(bp*100)/100;bh=Math.round(bh*100)/100;
  if(bp<=0.004&&bh<=0.004)return 'Assalamualaikum '+nama+', semua rekod dengan kedai kita telah LUNAS ✓ — terima kasih atas kepercayaan. 🙏';
@@ -768,8 +791,10 @@ function hutangPapar(){var ik=hutangIkhtisar(),el=document.getElementById('hPiut
  if(!nm.length)nl.innerHTML='<span class="hint">Tiada nama lagi — simpan rekod pertama di bawah.</span>';
  nm.forEach(function(n){var b=document.createElement('button');b.type='button';b.className='alt';b.style.fontSize='.8rem';b.style.padding='4px 10px';b.textContent=n+' · '+rm2(bakiNama(n));b.addEventListener('click',function(){tunjPenyata(n)});nl.appendChild(b)});
  var sl=document.getElementById('hSenarai');sl.innerHTML='';
- var arr=hutang.slice().sort(function(a,b){return a.tarikh===b.tarikh?(a.id<b.id?1:-1):(a.tarikh<b.tarikh?1:-1)});
- if(!arr.length)sl.innerHTML='<span class="hint">Kosong — tiada hutang/piutang.</span>';
+ var qv=(document.getElementById('hCarik')||{}).value||'';
+ var arr=hutangCari(qv).sort(function(a,b){return a.tarikh===b.tarikh?(a.id<b.id?1:-1):(a.tarikh<b.tarikh?1:-1)});
+ var cMsg=document.getElementById('hCarikMsg');if(cMsg){var tB=0;arr.forEach(function(e){tB+=bakiOf(e)});cMsg.textContent=(qv?'Cari "'+qv+'" → ':'')+arr.length+' rekod dipapar · jumlah baki '+rm2(tB)}
+ if(!arr.length)sl.innerHTML='<span class="hint">'+(qv?'Tiada padanan carian.':'Kosong — tiada hutang/piutang.')+'</span>';
  arr.forEach(function(e){var b=bakiOf(e),st=hstatusOf(e);
   var row=document.createElement('div');row.className='hrow';
   row.innerHTML='<b>'+hesc(e.nama)+'</b> <span class="hchip" style="background:'+(e.jenis==='piutang'?'#e2f3ea':'#fdeaea')+';color:'+(e.jenis==='piutang'?'#1a7f4b':'#c1121f')+'">'+(e.jenis==='piutang'?'PIUTANG':'HUTANG')+'</span> <span class="hint">'+tarikhPapar(e.tarikh)+(e.butiran?' · '+hesc(e.butiran):'')+'</span><br>Amaun <b>'+rm2(e.amaun)+'</b> · Baki <b style="color:'+(b>0.004?'#c1121f':'#1a7f4b')+'">'+rm2(b)+'</b> · '+(e.bayar||[]).length+' bayaran · <span class="hchip" style="background:#f3efe2;color:'+hstatusWarna(st)+'">'+hstatusLbl(st)+'</span>';
@@ -812,9 +837,17 @@ function tunjukTab(h){var m=document.querySelector('main'),sk=document.getElemen
   try{t.select();if(document.execCommand&&document.execCommand('copy')){document.getElementById('penyataMsg').textContent='✓ Disalin — tampal dalam WhatsApp.';return}}catch(e){}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(function(){document.getElementById('penyataMsg').textContent='✓ Disalin — tampal dalam WhatsApp.'},function(){document.getElementById('penyataMsg').textContent='Pilih teks di atas & salin manual.'})}else{document.getElementById('penyataMsg').textContent='Pilih teks di atas & salin manual.'}});
  document.getElementById('btnPenyataTutup').addEventListener('click',function(){document.getElementById('dlgPenyata').close()});
+ var hCk=document.getElementById('hCarik');if(hCk)hCk.addEventListener('input',function(){hutangPapar()});
+ [['tapisQ','input'],['tapisDari','input'],['tapisHingga','input'],['tapisKategori','change']].forEach(function(pr){var el=document.getElementById(pr[0]);if(el)el.addEventListener(pr[1],function(){papar()})});
+ var tbz=document.getElementById('tapisBersih');if(tbz)tbz.addEventListener('click',function(){document.getElementById('tapisQ').value='';document.getElementById('tapisDari').value='';document.getElementById('tapisHingga').value='';document.getElementById('tapisKategori').value='';papar()});
+ var dP=document.getElementById('dlgPandang');
+ if(dP){document.getElementById('btnPandang').addEventListener('click',function(){if(typeof TERKUNCI!=='undefined'&&TERKUNCI){alert('Buku TERKUNCI — buka dengan PIN dahulu (buku terkunci tidak membaca apa-apa).');return}document.getElementById('pandangMsg').textContent='Pilih fail sandaran (.json) — rekod lama TIDAK dimasukkan ke buku.';document.getElementById('pandangTxt').value='';dP.showModal()});
+  document.getElementById('pandangFail').addEventListener('change',function(e){var f=e.target.files&&e.target.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){pandangData=pandangBuka(String(rd.result||''));var m=document.getElementById('pandangMsg');if(!pandangData.ok){m.textContent='⚠ '+pandangData.ralat;document.getElementById('pandangTxt').value='';return}m.textContent='✓ '+pandangData.nrekod+' rekod · '+pandangData.nhutang+' hutang · peranti: '+pandangData.peranti+' — baca sahaja, tiada tulisan';document.getElementById('pandangTxt').value=pandangTeks(pandangData,(document.getElementById('pandangCari')||{}).value||'')};rd.readAsText(f)});
+  document.getElementById('pandangCari').addEventListener('input',function(){if(pandangData&&pandangData.ok)document.getElementById('pandangTxt').value=pandangTeks(pandangData,this.value)});
+  document.getElementById('btnPandangTutup').addEventListener('click',function(){dP.close()});}
  document.getElementById('dlgKunci').addEventListener('close',async function(){if(LOCKKEY){try{var d=JSON.parse(localStorage.getItem(KHTG)||'null');if(d&&d.v2===1){hutang=JSON.parse(await decB64(LOCKKEY,d.iv,d.ct))}else{hutangBacaKini()}}catch(e){hutang=[]}}hutangPapar()});
  document.getElementById('dlgKunci').addEventListener('open',function(){hutang=[]});
  hutangPapar();
 })();
 </script>
-</body></html>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6e87f10ca25c9c4',t:'MTc5ODA0MDc1Nw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6e87f10ca25c9c4',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body></html>

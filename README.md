@@ -6,8 +6,8 @@ Buku kedai offline: tunai · hutang piutang · audit integriti 🛡 · kunci PIN
 
 ### Pasang di Android
 1.Buka Releases dan download apk :- https://github.com/fr33d0m3/TR-555-buku-catat-hutang/releases/download/v4.8.4/buku555-release.apk
-## 🎬 Demo penuh (8 minit)
-
+## 🎬 Demo penuh (8 minit) - 
+https://github.com/fr33d0m3/TR-555-buku-catat-hutang/blob/main/tr555-demo-full.mp4
 <video src="tr555-demo-full.mp4" controls width="320" preload="metadata"></video>
 
 ## Pasang di iPhone (tiada App Store)

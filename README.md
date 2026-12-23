@@ -8,6 +8,7 @@ Buku kedai offline: tunai · hutang piutang · audit integriti 🛡 · kunci PIN
 1.Buka Releases dan download apk :- https://github.com/fr33d0m3/TR-555-buku-catat-hutang/releases/download/v4.8.4/buku555-release.apk
 ## Pasang di iPhone (tiada App Store)
 
+<img src="rect1.png" width="220" alt="QR TR555">
 1. Buka link halaman ini di **Safari** (atau scan QR)
 2. Butang **Share** (↑ kotak) → **Add to Home Screen**
 3. Buka "TR555" dari Home Screen → app penuh

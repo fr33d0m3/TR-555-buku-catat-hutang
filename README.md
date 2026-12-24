@@ -3,10 +3,12 @@
 Buku kedai offline: tunai · hutang piutang · audit integriti 🛡 · kunci PIN AES-256.
 **Satu fail HTML. Tiada server. Tiada akaun. Tiada permission internet.**
 
-## Pasang di iPhone (tiada App Store)
 <p align="center">
-  <img src="rect1.png" alt="TR555 · scan QR di iPhone" width="340">
+  <img src="rect1.png" alt="TR555 · scan QR di iPhone → Safari → Share → Add to Home Screen" width="340">
 </p>
+
+## Pasang di iPhone (tiada App Store)
+
 1. Buka link halaman ini di **Safari** (atau scan QR)
 2. Butang **Share** (↑ kotak) → **Add to Home Screen**
 3. Buka "TR555" dari Home Screen → app penuh
@@ -48,4 +50,4 @@ Offline-first · sifar permission INTERNET · localStorage sahaja · tiada pihak
 audit tamper-evident (🛡 Sahkan) · sandaran mingguan = kunci pemulihan PIN.
 Data anda = milik anda. Fail anda = kebenaran anda.
 
-*Telaga Rahmat · buku555-app.html v4.9.10 (Android APK & PWA jalankan fail yang sama)*
+*Telaga Rahmat · buku555-app.html v5.0 (Android APK & PWA jalankan fail yang sama)*

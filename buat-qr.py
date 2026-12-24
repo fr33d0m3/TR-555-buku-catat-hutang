@@ -17,5 +17,5 @@ url = sys.argv[1].rstrip("/")
 if not url.startswith(("http://", "https://")):
     sys.exit("URL mesti bermula https:// (PIN perlukan secure context)")
 
-segno.make(url, error="m").to_file("qr-buku555.png", scale=12, border=3, dark="#12151f", light="#fffdf7")
+segno.make(url, error="m").save("qr-buku555.png", scale=12, border=3, dark="#12151f", light="#fffdf7")
 print("✓ qr-buku555.png — untuk", url)

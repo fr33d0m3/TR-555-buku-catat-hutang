@@ -3,19 +3,25 @@
 Buku kedai offline: tunai · hutang piutang · audit integriti 🛡 · kunci PIN AES-256.
 **Satu fail HTML. Tiada server. Tiada akaun. Tiada permission internet.**
 
-
-### Pasang di Android
-1.Buka Releases dan download apk :- https://github.com/fr33d0m3/TR-555-buku-catat-hutang/releases/
-
-
 ## Pasang di iPhone (tiada App Store)
-
-![QR TR555](rect1.png)
 
 1. Buka link halaman ini di **Safari** (atau scan QR)
 2. Butang **Share** (↑ kotak) → **Add to Home Screen**
 3. Buka "TR555" dari Home Screen → app penuh
 4. Set **PIN** dalam app (data disulitkan dalam peranti)
+
+Kawan dapat app **KOSONG** — data peribadi anda kekal dalam telefon anda sahaja.
+Pindah dari Android? ⬇ Sandaran (JSON) → hantar ke iPhone → ⬆ Pulih.
+
+## Pasang di Android (APK — penuh, luar PWA)
+
+1. Buka tab **Releases** di repo ini → tap **`buku555-release.apk`** → Download
+2. Buka fail yang dimuat turun → Android tanya sekali → **Benarkan install**
+3. Ikon telaga muncul di launcher → buka → set **PIN**
+4. Update versi baru? Pasang atas yang lama — **data kekal** (jangan uninstall!)
+
+Edisi Android = app penuh (jambatan hutang-tunai, maker-checker, audit 🛡, CSV, penyata)
+dengan sifar permission internet — sama falsafah, verifikasi bebas.
 
 ## Kandungan repo
 
@@ -39,4 +45,4 @@ Offline-first · sifar permission INTERNET · localStorage sahaja · tiada pihak
 audit tamper-evident (🛡 Sahkan) · sandaran mingguan = kunci pemulihan PIN.
 Data anda = milik anda. Fail anda = kebenaran anda.
 
-*Telaga Rahmat · buku555-app.html v4.8 (Android APK & PWA jalankan fail yang sama)*
+*Telaga Rahmat · buku555-app.html v4.9.3 (Android APK & PWA jalankan fail yang sama)*

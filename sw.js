@@ -1,6 +1,6 @@
 /* Buku555 PWA service worker — cache-first, sifar rangkaian semasa offline.
    UPDATE APLIKASI: ganti buku555-app.html di server + naikkan nombor CACHE di bawah (cth v4.9.0). */
-const CACHE = 'buku555-v4.9.4';
+const CACHE = 'buku555-v4.9.5';
 const ASSETS = [
   './',
   './index.html',

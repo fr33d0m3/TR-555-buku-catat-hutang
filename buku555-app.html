@@ -237,7 +237,7 @@ dialog .btnrow{margin-top:12px}
 </section>
 <dialog id="dlgBayar" aria-labelledby="hBayarT"><h3 id="hBayarT" style="margin:0 0 4px">💵 Bayar — <span id="hBayarNama"></span></h3><p class="hint" style="margin:4px 0">Baki <b id="hBayarBaki"></b>. Bayaran <b>piutang</b> jana rekod MASUK; bayaran <b>hutang</b> jana rekod KELUAR dalam buku tunai.</p><input type="hidden" id="hBayarId"><label><small>AMAUN (RM)</small><input id="hBayarAmaun" type="number" step="0.01" min="0" inputmode="decimal" style="width:100%"></label><label><small>TARIKH</small><input id="hBayarTarikh" type="date" style="width:100%"></label><div class="btnrow"><button type="button" class="primary" id="btnBayarOK">Bayar + jana rekod tunai</button><button type="button" class="alt" id="btnBayarBatal">Batal</button></div><div class="hint" id="hBayarMsg"></div></dialog>
 <dialog id="dlgPenyata" aria-labelledby="penyataT"><h3 id="penyataT" style="margin:0 0 4px">📋 Penyata — <span id="penyataNama"></span></h3><textarea id="penyataTxt" rows="6" style="width:100%"></textarea><div class="btnrow"><button type="button" class="primary" id="btnSalin">📋 Salin (WhatsApp)</button><button type="button" class="alt" id="btnPenyataTutup">Tutup</button></div><div class="hint" id="penyataMsg">Salin dan tampal dalam WhatsApp.</div></dialog>
-<footer>TR Market · Telaga Rahmat v4.9.3 (Buku Hutang termasuk) — data dalam · kunci PIN AES-256 · fon tulisan tangan peranti anda (localStorage), tiada pihak ketiga. 🛡 Sahkan = audit integriti buku. Bundaran 5-sen tunai ikut BNM. Sandarkan (⬇) secara berkala.</footer>
+<footer>TR Market · Telaga Rahmat v4.9.5 (Buku Hutang termasuk) — data dalam · kunci PIN AES-256 · fon tulisan tangan peranti anda (localStorage), tiada pihak ketiga. 🛡 Sahkan = audit integriti buku. Bundaran 5-sen tunai ikut BNM. Sandarkan (⬇) secara berkala.</footer>
 
 <dialog id="dlgPandang" aria-labelledby="pandangT"><h3 id="pandangT" style="margin:0 0 4px">👁 Pandang sandaran (baca sahaja)</h3><p class="hint" style="margin:4px 0">Cari dalam fail sandaran lama — rekod lama TIDAK masuk buku hidup. Tiada tulisan langsung.</p><input type="file" id="pandangFail" accept="application/json,.json" style="width:100%"><input id="pandangCari" placeholder="cari: butiran / kategori / nama…" style="width:100%;margin:6px 0"><textarea id="pandangTxt" rows="10" readonly style="width:100%"></textarea><div class="btnrow"><button type="button" class="alt" id="btnPandangTutup">Tutup</button></div><div class="hint" id="pandangMsg"></div></dialog>
 <dialog id="dlgLulus" aria-labelledby="dlgTajuk"></dialog>
@@ -434,6 +434,7 @@ function papar(){
   $('srvCount').textContent='Rekod: '+rekod.length+' (diluluskan: '+rekod.filter(diluluskan).length+') · pending: '+bilangPending()+' · belum dihantar: '+belum;
 }
 function tukar(id){var x=rekod.find(function(y){return y.id===id});if(!x)return;
+  if(x.status==='tolak'){alert('Rekod ditolak tak boleh diubah. Buat rekod baru.');return}
   if(x.sumber==='hutang'){alert('⚠ Rekod jambatan hutang — arah tetap (dari 💵 Bayar). Batal bayaran di tab Hutang (✕ batal) jika salah.');return}
   var m=x.masuk,k=x.keluar;x.masuk=k;x.keluar=m;x.kira_at=null;
   var amaun=Math.max(x.masuk||0,x.keluar||0);x.status=(konf.had1>0&&amaun>=konf.had1)?'pending':'ok';x.signers=[];
@@ -466,7 +467,8 @@ $('fRekod').addEventListener('submit',function(e){
   if(konf.had1>0&&amaun>=konf.had1)status='pending';
   var id=$('editId').value;
   if(id){var x=rekod.find(function(y){return y.id===id});
-    if(x){if(x.sumber==='hutang'&&(x.masuk!==m||x.keluar!==k)){alert('⚠ Rekod jambatan hutang — amaun/arah tetap (dari 💵 Bayar). Batal bayaran di tab Hutang (✕ batal) dahulu.');return}
+    if(x){if(x.status==='tolak'){alert('Rekod ditolak tak boleh diubah. Buat rekod baru.');return}
+      if(x.sumber==='hutang'&&(x.masuk!==m||x.keluar!==k)){alert('⚠ Rekod jambatan hutang — amaun/arah tetap (dari 💵 Bayar). Batal bayaran di tab Hutang (✕ batal) dahulu.');return}
       x.tarikh=$('tarikh').value||hariIni();x.butiran=$('butiran').value.trim();x.kategori=$('kategori').value;x.masuk=m;x.keluar=k;x.synced_at=null;x.kira_at=null;
       x.status=status;x.signers=[];   /* simpan semula = semak semula: kelulusan lama tidak sah utk kandungan baru (anti-bypass) */
     }
@@ -520,7 +522,7 @@ $('btnRestore').addEventListener('click',function(){
   i.onchange=function(){var f=i.files[0];if(!f)return;var r=new FileReader();
     r.onload=function(){try{var d=JSON.parse(r.result);var baru=Array.isArray(d)?d:d.rekod;if(!Array.isArray(baru))throw 0;
       var ada=rekod.map(function(x){return x.id});var tambah=baru.filter(function(x){return x&&x.id&&x.butiran!=null&&ada.indexOf(x.id)<0});
-      if(confirm('Tambah '+tambah.length+' rekod dari sandaran?')){rekod=rekod.concat(tambah);if(typeof hutangGabungMasuk!=='undefined'&&Array.isArray(d.hutang))hutangGabungMasuk(d.hutang);if(d.konfig&&typeof d.konfig==='object'){konf.had1=+d.konfig.had1||0;konf.had2=+d.konfig.had2||0;konf.nama=String(d.konfig.nama||'').trim().slice(0,40);saveKonf();$('had1').value=konf.had1||'';$('had2').value=konf.had2||'';$('namaPemohon').value=konf.nama}save(rekod);papar()}
+      if(confirm('Tambah '+tambah.length+' rekod dari sandaran?')){rekod=rekod.concat(tambah.map(function(x){x.masuk=+x.masuk||0;x.keluar=+x.keluar||0;return x}));if(typeof hutangGabungMasuk!=='undefined'&&Array.isArray(d.hutang))hutangGabungMasuk(d.hutang);if(d.konfig&&typeof d.konfig==='object'&&confirm('Guna had & nama kedai dari sandaran?\nhad1: '+(+d.konfig.had1||0)+' · had2: '+(+d.konfig.had2||0)+' · nama: '+(d.konfig.nama||'-')+'\n(Batal = kekal had semasa)')){konf.had1=+d.konfig.had1||0;konf.had2=+d.konfig.had2||0;konf.nama=String(d.konfig.nama||'').trim().slice(0,40);saveKonf();$('had1').value=konf.had1||'';$('had2').value=konf.had2||'';$('namaPemohon').value=konf.nama}save(rekod);papar()}
     }catch(e){alert('Fail sandaran tidak sah.')}};
     r.readAsText(f)};
   i.click();
@@ -530,10 +532,10 @@ function pulihBuka(text){
   var d;try{d=JSON.parse(text)}catch(e){alert('Fail sandaran tidak sah.');return}
   var baru=Array.isArray(d)?d:d.rekod;
   if(!Array.isArray(baru)){alert('Fail sandaran tidak sah.');return}
-  baru=baru.filter(function(x){return x&&x.id&&x.butiran!=null});
+  baru=baru.filter(function(x){return x&&x.id&&x.butiran!=null}).map(function(x){x.masuk=+x.masuk||0;x.keluar=+x.keluar||0;return x});
   if(!confirm('Pulih '+baru.length+' rekod?\n\nKunci lama DITANGGALKAN (PIN terlupa) dan data terkunci diganti. Pasang PIN baru selepas masuk.'))return;
   localStorage.removeItem(KLOCK);LOCKCFG=null;LOCKKEY=null;TERKUNCI=false;
-  rekod=baru;if(typeof hutangGanti!=='undefined'&&Array.isArray(d.hutang))hutangGanti(d.hutang);if(d.konfig&&typeof d.konfig==='object'){konf.had1=+d.konfig.had1||0;konf.had2=+d.konfig.had2||0;konf.nama=String(d.konfig.nama||'').trim().slice(0,40);saveKonf();$('had1').value=konf.had1||'';$('had2').value=konf.had2||'';$('namaPemohon').value=konf.nama}save(rekod);
+  rekod=baru;if(typeof hutangGanti!=='undefined'&&Array.isArray(d.hutang))hutangGanti(d.hutang);if(d.konfig&&typeof d.konfig==='object'&&confirm('Guna had & nama kedai dari sandaran?\nhad1: '+(+d.konfig.had1||0)+' · had2: '+(+d.konfig.had2||0)+' · nama: '+(d.konfig.nama||'-')+'\n(Batal = kekal had semasa)')){konf.had1=+d.konfig.had1||0;konf.had2=+d.konfig.had2||0;konf.nama=String(d.konfig.nama||'').trim().slice(0,40);saveKonf();$('had1').value=konf.had1||'';$('had2').value=konf.had2||'';$('namaPemohon').value=konf.nama}save(rekod);
   try{$('dlgKunci').close()}catch(e){}
   $('pinBuka').value='';$('bukaMsg').textContent='';
   $('btnKunciSekarang').hidden=true;
@@ -786,8 +788,8 @@ function penyataText(nama){var es=hutang.filter(function(e){return e.nama===nama
  if(bp<=0.004&&bh<=0.004)return 'Assalamualaikum '+nama+', semua rekod dengan kedai kita telah LUNAS ✓ — terima kasih atas kepercayaan. 🙏';
  var bar=[];if(bp>0.004)bar.push('baki hutang anda kepada kedai RM'+bp.toFixed(2));if(bh>0.004)bar.push('hutang kedai kepada anda RM'+bh.toFixed(2));
  return 'Assalamualaikum '+nama+', '+bar.join(' · ')+' ('+es.length+' rekod, terakhir '+tarikhPapar(ak)+'). Sila atur bayaran bila bersedia — terima kasih. 🙏'}
-function hutangGanti(arr){hutang=(arr||[]).filter(function(x){return x&&x.id&&x.nama&&x.amaun>0}).map(function(x){return {id:String(x.id),jenis:x.jenis==='hutang'?'hutang':'piutang',nama:String(x.nama),amaun:Math.round(x.amaun*100)/100,tarikh:/^\d{4}-\d{2}-\d{2}$/.test(x.tarikh||'')?x.tarikh:hariIni(),butiran:String(x.butiran||''),nota:String(x.nota||''),bayar:Array.isArray(x.bayar)?x.bayar.filter(function(pp){return pp&&pp.amaun>0}):[],dibuat:x.dibuat||new Date().toISOString()}});hutangTulis();hutangPapar()}
-function hutangGabungMasuk(arr){var ada=hutang.map(function(x){return x.id});(arr||[]).forEach(function(x){if(x&&x.id&&x.nama&&x.amaun>0&&ada.indexOf(x.id)<0){hutang.push(Object.assign({bayar:[],nota:'',butiran:''},x))}});hutangTulis();hutangPapar()}
+function hutangGanti(arr){hutang=(arr||[]).filter(function(x){return x&&x.id&&x.nama&&x.amaun>0}).map(function(x){return {id:String(x.id),jenis:x.jenis==='hutang'?'hutang':'piutang',nama:String(x.nama),amaun:Math.round(x.amaun*100)/100,tarikh:/^\d{4}-\d{2}-\d{2}$/.test(x.tarikh||'')?x.tarikh:hariIni(),butiran:String(x.butiran||''),nota:String(x.nota||''),bayar:Array.isArray(x.bayar)?x.bayar.filter(function(pp){return pp&&+pp.amaun>0}).map(function(pp){pp.amaun=Math.round(+pp.amaun*100)/100;pp.tarikh=pp.tarikh||hariIni();if(pp.tid)pp.tid=String(pp.tid);return pp}):[],dibuat:x.dibuat||new Date().toISOString()}});hutangTulis();hutangPapar()}
+function hutangGabungMasuk(arr){var byId={};hutang.forEach(function(e){byId[e.id]=e});var nB=0,nE=0;(arr||[]).forEach(function(x){if(!x||!x.id||!x.nama||!(+x.amaun>0))return;var e=byId[String(x.id)];if(e){(Array.isArray(x.bayar)?x.bayar:[]).forEach(function(pp){if(!pp||!(+pp.amaun>0))return;var dupe=e.bayar.some(function(q){return(pp.tid&&q.tid===String(pp.tid))||(!pp.tid&&q.tarikh===pp.tarikh&&+q.amaun===+pp.amaun)});if(!dupe){e.bayar.push({tarikh:/^\d{4}-\d{2}-\d{2}$/.test(pp.tarikh||'')?pp.tarikh:hariIni(),amaun:Math.round(+pp.amaun*100)/100,tid:pp.tid?String(pp.tid):null});nB++}})}else{hutang.push({id:String(x.id),jenis:x.jenis==='hutang'?'hutang':'piutang',nama:String(x.nama),amaun:Math.round(+x.amaun*100)/100,tarikh:/^\d{4}-\d{2}-\d{2}$/.test(x.tarikh||'')?x.tarikh:hariIni(),butiran:String(x.butiran||''),nota:String(x.nota||''),bayar:Array.isArray(x.bayar)?x.bayar.filter(function(pp){return pp&&+pp.amaun>0}).map(function(pp){return{tarikh:pp.tarikh||hariIni(),amaun:Math.round(+pp.amaun*100)/100,tid:pp.tid?String(pp.tid):null}}):[],dibuat:x.dibuat||new Date().toISOString()});byId[String(x.id)]=hutang[hutang.length-1];nE++}});hutangTulis();hutangPapar();if(nB||nE)return nB+' bayar digabung · '+nE+' hutang baharu'}
 function hutangPapar(){var ik=hutangIkhtisar(),el=document.getElementById('hPiutang');if(!el)return;
  el.textContent=rm2(ik.piutang);document.getElementById('hPiutangN').textContent=ik.np+' rekod aktif';
  document.getElementById('hHutang').textContent=rm2(ik.hutang);document.getElementById('hHutangN').textContent=ik.nh+' rekod aktif';

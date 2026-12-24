@@ -4,7 +4,9 @@ Buku kedai offline: tunai · hutang piutang · audit integriti 🛡 · kunci PIN
 **Satu fail HTML. Tiada server. Tiada akaun. Tiada permission internet.**
 
 ## Pasang di iPhone (tiada App Store)
-
+<p align="center">
+  <img src="rect1.png" alt="TR555 · scan QR di iPhone" width="340">
+</p>
 1. Buka link halaman ini di **Safari** (atau scan QR)
 2. Butang **Share** (↑ kotak) → **Add to Home Screen**
 3. Buka "TR555" dari Home Screen → app penuh

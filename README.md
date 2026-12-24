@@ -28,6 +28,7 @@ dengan sifar permission internet — sama falsafah, verifikasi bebas.
 | Fail | Fungsi |
 |---|---|
 | `index.html` | Sarung PWA (jangan sunting) |
+| `pintu-ilmu-bisnes-2.html` | **TR Market hub** — dibuka dari butang 🏪 dalam app |
 | `buku555-app.html` | **App — satu sumber kebenaran** (salinan eksak) |
 | `manifest.webmanifest` | PWA manifest |
 | `sw.js` | Offline cache — **naikkan `CACHE` nombor setiap update** |
@@ -45,4 +46,4 @@ Offline-first · sifar permission INTERNET · localStorage sahaja · tiada pihak
 audit tamper-evident (🛡 Sahkan) · sandaran mingguan = kunci pemulihan PIN.
 Data anda = milik anda. Fail anda = kebenaran anda.
 
-*Telaga Rahmat · buku555-app.html v4.9.9 (Android APK & PWA jalankan fail yang sama)*
+*Telaga Rahmat · buku555-app.html v4.9.10 (Android APK & PWA jalankan fail yang sama)*

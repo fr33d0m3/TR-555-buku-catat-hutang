@@ -2,9 +2,9 @@
 
 **Prinsip:** `buku555-app.html` **TAK DIUBAH** (satu sumber kebenaran). PWA = sarung (wrapper + manifest + service worker). PIN berjalan di **`https://` sahaja** (secure context). **Add to Home Screen** = app standalone, selamat dari ITP 7-hari Safari.
 
-> **VERSI SEMASA: v4.9.9 (CACHE `buku555-v4.9.9`)** — 🔍 Cari/Tapis + 👁 Pandang Sandaran + ✕ batal bayaran + 🛡 audit: jambatan hutang auto-batal, anti-bypass kelulusan, XSS-secure. Repo GitHub = sumber hidup.
+> **VERSI SEMASA: v4.9.10 (CACHE `buku555-v4.9.10`)** — 🔍 Cari/Tapis + 👁 Pandang Sandaran + ✕ batal bayaran + 🛡 audit: jambatan hutang auto-batal, anti-bypass kelulusan, XSS-secure. Repo GitHub = sumber hidup.
 
-## Fail di host (7)
+## Fail di host (8)
 
 | Fail | Fungsi |
 |---|---|
@@ -13,6 +13,7 @@
 | `manifest.webmanifest` | Nama/ikon/standalone |
 | `sw.js` | Offline cache — **naikkan `CACHE` setiap update** |
 | `icon-512/192/180.png` | Ikon telaga |
+| `pintu-ilmu-bisnes-2.html` | **TR Market hub** — dibuka dari butang 🏪 dalam app (Kalkulator · Semak tunai · Buku · Sokong) |
 | `buat-qr.py` | Jana QR |
 
 ## LANGKAH A0 — Host SUDAH SIAP ✅

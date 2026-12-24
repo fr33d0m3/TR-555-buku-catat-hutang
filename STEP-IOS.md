@@ -2,7 +2,7 @@
 
 **Prinsip:** `buku555-app.html` **TAK DIUBAH** (satu sumber kebenaran). PWA = sarung (wrapper + manifest + service worker). PIN berjalan di **`https://` sahaja** (secure context). **Add to Home Screen** = app standalone, selamat dari ITP 7-hari Safari.
 
-> **VERSI SEMASA: v4.9.5 (CACHE `buku555-v4.9.5`)** — 🔍 Cari/Tapis + 👁 Pandang Sandaran + ✕ batal bayaran + 🛡 audit: jambatan hutang auto-batal, anti-bypass kelulusan, XSS-secure. Repo GitHub = sumber hidup.
+> **VERSI SEMASA: v4.9.6 (CACHE `buku555-v4.9.6`)** — 🔍 Cari/Tapis + 👁 Pandang Sandaran + ✕ batal bayaran + 🛡 audit: jambatan hutang auto-batal, anti-bypass kelulusan, XSS-secure. Repo GitHub = sumber hidup.
 
 ## Fail di host (7)
 

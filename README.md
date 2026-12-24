@@ -45,4 +45,4 @@ Offline-first · sifar permission INTERNET · localStorage sahaja · tiada pihak
 audit tamper-evident (🛡 Sahkan) · sandaran mingguan = kunci pemulihan PIN.
 Data anda = milik anda. Fail anda = kebenaran anda.
 
-*Telaga Rahmat · buku555-app.html v4.9.5 (Android APK & PWA jalankan fail yang sama)*
+*Telaga Rahmat · buku555-app.html v4.9.6 (Android APK & PWA jalankan fail yang sama)*

@@ -1,6 +1,6 @@
 # 📒 TR555 · Telaga Rahmat — Edisi-PWA
 
-Buku kedai offline: tunai · hutang piutang · audit integriti 🛡 · kunci PIN AES-256.
+Buku kedai offline: tunai · hutang piutang · pelaburan mudarabah 🤲 · audit integriti 🛡 · kunci PIN AES-256.
 **Satu fail HTML. Tiada server. Tiada akaun. Tiada permission internet.**
 
 <p align="center">
@@ -50,4 +50,4 @@ Offline-first · sifar permission INTERNET · localStorage sahaja · tiada pihak
 audit tamper-evident (🛡 Sahkan) · sandaran mingguan = kunci pemulihan PIN.
 Data anda = milik anda. Fail anda = kebenaran anda.
 
-*Telaga Rahmat · buku555-app.html v5.0 (Android APK & PWA jalankan fail yang sama)*
+*Telaga Rahmat · buku555-app.html v5.1 (Android APK & PWA jalankan fail yang sama)*

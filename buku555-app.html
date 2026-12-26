@@ -113,7 +113,7 @@ dialog .btnrow{margin-top:12px}
   </div>
   <p>Buku kedai zaman dulu-dulu — tapi angka masuk sendiri ke kalkulator. Amaun besar ikut disiplin syarikat: <b>perlu tandatangan pelulus</b> sebelum dikira.</p>
 </header>
-<div class="toolbar" style="margin-top:10px"><button type="button" class="primary" id="tabTunai">📒 Tunai</button><button type="button" class="alt" id="tabHutang">🤝 Hutang · Piutang</button></div>
+<div class="toolbar" style="margin-top:10px"><button type="button" class="primary" id="tabTunai">📒 Tunai</button><button type="button" class="alt" id="tabHutang">🤝 Hutang · Piutang</button><button type="button" class="alt" id="tabPelaburan">🤲 Rekod Pelaburan</button></div>
 <main>
 <div class="paper">
   <div class="paper-head"><b>Muka harian — wang keluar masuk</b><span>Tulis macam biasa… kami yang kira ✍️</span></div>
@@ -240,7 +240,38 @@ dialog .btnrow{margin-top:12px}
 </section>
 <dialog id="dlgBayar" aria-labelledby="hBayarT"><h3 id="hBayarT" style="margin:0 0 4px">💵 Bayar — <span id="hBayarNama"></span></h3><p class="hint" id="hBayarHint" style="margin:4px 0">Baki <b id="hBayarBaki"></b>. <span id="hBayarHintArah">Bayaran direkod dalam buku hutang sahaja — baki kedai TIDAK berubah. Tick di bawah jika tunai sebenar turut masuk/keluar buku kedai.</span></p><input type="hidden" id="hBayarId"><label><small>AMAUN (RM)</small><input id="hBayarAmaun" type="number" step="0.01" min="0" inputmode="decimal" style="width:100%"></label><label><small>TARIKH</small><input id="hBayarTarikh" type="date" style="width:100%"></label><label style="display:flex;gap:8px;align-items:center;font-weight:800;color:#7c2020"><input type="checkbox" id="hBayarBuku" style="width:22px;min-height:22px"> 💵 Jana rekod ke buku tunai <small style="font-weight:400;color:#7c6a4e">(masuk/keluar tunai sebenar)</small></label><div class="btnrow"><button type="button" class="primary" id="btnBayarOK">✓ Bayar</button><button type="button" class="alt" id="btnBayarBatal">Batal</button></div><div class="hint" id="hBayarMsg"></div></dialog>
 <dialog id="dlgPenyata" aria-labelledby="penyataT"><h3 id="penyataT" style="margin:0 0 4px">📋 Penyata — <span id="penyataNama"></span></h3><textarea id="penyataTxt" rows="6" style="width:100%"></textarea><div class="btnrow"><button type="button" class="primary" id="btnSalin">📋 Salin (WhatsApp)</button><button type="button" class="alt" id="btnPenyataTutup">Tutup</button></div><div class="hint" id="penyataMsg">Salin dan tampal dalam WhatsApp.</div></dialog>
-<footer>Telaga Rahmat v5.0</footer>
+<section id="skPelaburan" hidden>
+  <div class="paper" style="margin:12px 14px;padding:4px 0 26px">
+  <div class="totals">
+    <div class="card"><small>MODAL PELABUR (AKTIF)</small><b class="pos" id="pMod">RM0.00</b></div>
+    <div class="card"><small>UNTUNG DIBAYAR</small><b id="pUntung">RM0.00</b></div>
+    <div class="card"><small>PELABUR AKTIF</small><b id="pBil">0</b></div>
+  </div>
+  <div class="paper-head"><b>Rekod pelaburan — Mudarabah 🤲</b><span>Untung kongsi ikut untung bersih (jualan − kos barang − kos operasi) · modal digunakan utk stok/operasi, tak dikira jualan · tiada faedah tetap · diari bisnes peribadi — bukan rekod rasmi (perjanjian rasmi dibuat berasingan)</span></div>
+  <form id="fPelabur" autocomplete="off">
+    <label for="pNama">Nama samaran pelabur 🔒</label>
+    <input type="text" id="pNama" maxlength="60" placeholder="cth: Player1 · Hj. Salleh — samaran cukup" required>
+    <label for="pModal">Modal (RM)</label>
+    <input type="number" id="pModal" min="1" step="0.01" placeholder="cth: 1000" required>
+    <label for="pTempoh">Tempoh program</label>
+    <select id="pTempoh">
+      <option value="1">1 bulan</option>
+      <option value="3" selected>3 bulan</option>
+      <option value="6">6 bulan</option>
+      <option value="c">⭐ Lain — tentukan bulan</option>
+    </select>
+    <input type="number" id="pBulan" min="1" max="120" step="1" placeholder="bilangan bulan — cth: 5" hidden>
+    <label for="pNisbah">Nisbah untung pelabur (%) <small style="font-weight:400;color:#7c6a4e">(bahagi untung bersih — baki kepada kedai · dipersetujui bersama)</small></label>
+    <input type="number" id="pNisbah" min="0" max="90" step="1" placeholder="cth: 35 — dipersetujui bersama" required>
+    <label for="pMula">Tarikh mula</label>
+    <input type="date" id="pMula" required>
+    <label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="pBuku" style="width:22px;min-height:22px"> 💵 Jana rekod ke buku tunai <small style="font-weight:400;color:#7c6a4e">(terima modal pelabur = MASUK)</small></label>
+    <div class="savebar"><button type="submit" class="primary">Catat pelaburan</button></div>
+  </form>
+  <div id="pList"></div>
+  </div>
+</section>
+<footer>Telaga Rahmat v5.1</footer>
 
 <dialog id="dlgPandang" aria-labelledby="pandangT"><h3 id="pandangT" style="margin:0 0 4px">👁 Pandang sandaran (baca sahaja)</h3><p class="hint" style="margin:4px 0">Cari dalam fail sandaran lama — rekod lama TIDAK masuk buku hidup. Tiada tulisan langsung.</p><input type="file" id="pandangFail" accept="application/json,.json" style="width:100%"><input id="pandangCari" placeholder="cari: butiran / kategori / nama…" style="width:100%;margin:6px 0"><textarea id="pandangTxt" rows="10" readonly style="width:100%"></textarea><div class="btnrow"><button type="button" class="alt" id="btnPandangTutup">Tutup</button></div><div class="hint" id="pandangMsg"></div></dialog>
 <dialog id="dlgLulus" aria-labelledby="dlgTajuk"></dialog>
@@ -248,7 +279,7 @@ dialog .btnrow{margin-top:12px}
 <script>
 'use strict';
 var KUNCI='tr_buku555_v1', KSRV='tr_buku555_srv', KAN='tr_buku555_peranti', KONF='tr_buku555_konfig';
-var KLOCK='tr_buku555_lock';
+var KLOCK='tr_buku555_lock';var KS='tr_buku555_sess';   /* v5.1g: kunci PIN per-SESI (sessionStorage — mati bila app ditutup) */
 var KATEGORI_TETAP=['Sewa','Utiliti','Gaji','Marketing'];
 function $(id){return document.getElementById(id)}
 function noSuggest(el){if(!el)return;el.setAttribute('autocomplete','off');el.setAttribute('autocorrect','off');el.setAttribute('autocapitalize','none');el.setAttribute('spellcheck','false');el.setAttribute('data-gramm','false');el.setAttribute('data-1p-ignore','true');return el}
@@ -340,7 +371,7 @@ function b64(a){var s='';var u=new Uint8Array(a);for(var i=0;i<u.length;i++)s+=S
 function ub64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
 async function deriveKey(pin,salt,iters){
   var base=await crypto.subtle.importKey('raw',te(pin),'PBKDF2',false,['deriveKey']);
-  return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:iters,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:iters,hash:'SHA-256'},base,{name:'AES-GCM',length:256},true,['encrypt','decrypt']);   /* v5.1g: extractable — untuk simpanan sesi sahaja */
 }
 async function encB64(key,str){var iv=crypto.getRandomValues(new Uint8Array(12));var ct=await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},key,te(str));return {iv:b64(iv),ct:b64(ct)}}
 async function decB64(key,iv,ct){return td(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(iv)},key,ub64(ct)))}
@@ -647,6 +678,60 @@ $('btnKalkulator').addEventListener('click',function(){
     an2.innerHTML+='<br>💡 <b>Mod fail tunggal:</b> nilai disimpan — tekan 🏪 TR Market (atas kanan) → pintu Kalkulator (nilai masuk automatik, sah 1 jam).';   /* v4.9.10: rujuk butang 🏪 — pautan lama dibuang v4.9.2 (404 dalam PWA) dan itu putus jalan Android */
   }
 });
+/* ---- v5.1 PELABURAN · MUDARABAH — nisbah untung bersih, tempoh terkunci, bayaran fleksibel; buku berasingan tr_buku555_pelaburan; opt-in tunai dgn tick (simetri dgn buku hutang) ---- */
+var KPLB='tr_buku555_pelaburan',pelabur=[];
+function pelaburBacaKini(){try{var v=JSON.parse(localStorage.getItem(KPLB));pelabur=Array.isArray(v)?v:[]}catch(e){pelabur=[]}}
+function pelaburTulis(){try{localStorage.setItem(KPLB,JSON.stringify(pelabur))}catch(e){}}
+function pelaburSimpan(){pelaburTulis();if(!TERKUNCI){try{jurnalAppend(rekod)}catch(e){}}}
+function tamatOf(mula,n){var p=(mula||'').split('-');if(p.length!==3)return mula;var y=+p[0],m=+p[1]+n,d=+p[2];y+=Math.floor((m-1)/12);m=((m-1)%12)+1;var last=new Date(y,m,0).getDate();return y+'-'+('0'+m).slice(-2)+'-'+('0'+Math.min(d,last)).slice(-2)}
+function untungProgram(e){var masuk=0,keluar=0;rekod.forEach(function(x){if(x.status==='tolak')return;var t=x.tarikh||'';if(t<e.mula||t>e.tamat)return;var k=x.kategori||'';if(k==='Modal'||k==='Hutang'||k==='Pelaburan')return;masuk+=(+x.masuk||0);keluar+=(+x.keluar||0)});return Math.round((masuk-keluar)*100)/100}   /* v5.1: untung bersih dari buku tunai ber-audit — kategori bukan-operasi (Modal/Hutang/Pelaburan) dikecualikan, rekod ditolak dikecualikan */
+function pelaburTambah(d){var n=String(d.nama||'').trim();if(!n)return 'Nama pelabur wajib diisi';var a=Math.round((+d.modal||0)*100)/100;if(!(a>0))return 'Modal mesti melebihi 0';var tp=Math.round(+d.tempoh||0);if(!(tp>=1&&tp<=120))return 'Tempoh mesti dalam bulan (1-120)';var mula=/^\d{4}-\d{2}-\d{2}$/.test(d.mula||'')?d.mula:hariIni();var nis=Math.max(0,Math.min(90,Math.round(+d.nisbah||0)));
+ var e={id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),nama:n,modal:a,nisbah:nis,tempoh:tp,mula:mula,tamat:tamatOf(mula,tp),dibuat:new Date().toISOString(),bayar:[]};
+ var st=null;
+ if(d.buku){   /* v5.1: opt-in tick — terima modal pelabur = MASUK buku tunai (kategori Pelaburan, berpaut brid) */
+  st='ok';if(konf.had1>0&&a>=konf.had1)st='pending';
+  var rec={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),tarikh:mula,butiran:'Terima pelaburan — '+n,kategori:'Pelaburan',masuk:a,keluar:0,created_at:new Date().toISOString(),synced_at:null,kira_at:null,status:st,signers:[],pemohon:konf.nama,amaun:a,sumber:'pelaburan'};
+  rekod.push(rec);e.brid=rec.id}
+ pelabur.push(e);pelaburSimpan();save(rekod);papar();pelaburPapar();
+ if(st==='pending')alert('⏳ '+rm2(a)+' melebihi had '+rm2(konf.had1)+' — rekod tunai PENDING (perlu ✍ pelulus).');
+ return null}
+function pelaburBayar(id,amaun,jenis,tarikh,jugaBuku){var e=null;pelabur.forEach(function(x){if(x.id===id)e=x});if(!e)return 'Program tiada';var a=Math.round((+amaun||0)*100)/100;if(!(a>0))return 'Amaun mesti melebihi 0';var j=(jenis==='modal')?'modal':'untung';var tb=/^\d{4}-\d{2}-\d{2}$/.test(tarikh||'')?tarikh:hariIni();
+ var st=null,tid=null;
+ if(jugaBuku){   /* v5.1: bayaran fleksibel — untung = KELUAR 'Bayar untung pelaburan', modal balik = KELUAR 'Pulang modal pelaburan' */
+  st='ok';if(konf.had1>0&&a>=konf.had1)st='pending';
+  var rec={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),tarikh:tb,butiran:(j==='untung'?'Bayar untung pelaburan — ':'Pulang modal pelaburan — ')+e.nama,kategori:'Pelaburan',masuk:0,keluar:a,created_at:new Date().toISOString(),synced_at:null,kira_at:null,status:st,signers:[],pemohon:konf.nama,amaun:a,sumber:'pelaburan'};
+  rekod.push(rec);tid=rec.id}
+ e.bayar.push({tarikh:tb,amaun:a,jenis:j,tid:tid,dibuat:new Date().toISOString()});pelaburSimpan();
+ save(rekod);papar();pelaburPapar();
+ if(st==='pending')alert('⏳ '+rm2(a)+' melebihi had '+rm2(konf.had1)+' — rekod tunai PENDING (perlu ✍ pelulus).');
+ return null}
+function pelaburBersih(id){var i=-1;pelabur.forEach(function(x,j){if(x.id===id)i=j});if(i<0)return 'Program tiada';var e=pelabur[i],bm=e.modal-pelaburOf(e,'modal');var m='Buang catatan '+e.nama+' dari senarai? Catatan jurnal & rekod tunai (jika ada) kekal.';if(bm>0.004)m+=' Modal belum pulang penuh: '+rm2(bm);if(!confirm(m))return null;pelabur.splice(i,1);pelaburSimpan();pelaburPapar();return null}   /* v5.1f: bersih senarai bila program tamat */
+function pelaburOf(e,k){var t=0;(e.bayar||[]).forEach(function(pp){if(pp.jenis===k)t+=pp.amaun});return Math.round(t*100)/100}
+function pelaburPapar(){var el=document.getElementById('pList');if(!el)return;el.innerHTML='';var mod=0,ub=0,aktif=0;
+ pelabur.slice().sort(function(a,b){return (a.dibuat||a.id)<(b.dibuat||b.id)?1:-1}).forEach(function(e){   /* v5.1: terbaru di atas (tie-break dibuat) */
+  var u=untungProgram(e),sh=u>0?Math.round(u*e.nisbah)/100:0,dU=pelaburOf(e,'untung'),dM=pelaburOf(e,'modal'),henti=hariIni()>e.tamat;
+  if(!henti)aktif++;if(dM<e.modal)mod+=e.modal;ub+=dU;
+  var c='<div class="hrow" style="margin-top:12px"><b>'+e.nama+'</b> <span class="hchip" style="background:'+(henti?'#f3e0c8':'#d9f2e5')+'">'+(henti?'TAMAT '+tarikhPapar(e.tamat):'AKTIF s/d '+tarikhPapar(e.tamat))+'</span>'+
+  '<div style="margin-top:6px;font-size:.92rem">Modal <b>'+rm2(e.modal)+'</b> · Nisbah untung <b>'+e.nisbah+' : '+(100-e.nisbah)+'</b> <small style="color:#7c6a4e">(pelabur : kedai)</small> · Tempoh <b>'+e.tempoh+' bulan</b> · Mula '+tarikhPapar(e.mula)+'</div>'+
+  '<div style="margin-top:6px;font-size:.92rem">Untung bersih buku ('+tarikhPapar(e.mula)+'→'+tarikhPapar(e.tamat)+'): <b>'+rm2(u)+'</b>'+(u<0?' <span class="hchip" style="background:#f6d5d0">RUGI — mudarabah: tiada untung wajib dibayar</span>':'')+' · untung pelabur: <b>'+rm2(sh)+'</b></div>'+
+  '<div style="margin-top:4px;font-size:.9rem;color:#7c6a4e">Dibayar untung '+rm2(dU)+' · Pulang modal '+rm2(dM)+' dari '+rm2(e.modal)+(e.modal-dM>0.004?' (baki modal '+rm2(e.modal-dM)+')':' — SELESAI')+'</div>'+
+  '<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;align-items:center"><input type="number" id="pAmt-'+e.id+'" placeholder="RM" min="0.01" step="0.01" style="max-width:130px"><input type="date" id="pTar-'+e.id+'" style="max-width:150px"><label style="display:flex;gap:4px;align-items:center;font-size:.85rem"><input type="checkbox" id="pTick-'+e.id+'" style="width:20px;min-height:20px">💵 ke buku</label><button type="button" class="alt" data-pay="'+e.id+'" data-jenis="untung">💰 Untung</button><button type="button" class="alt" data-pay="'+e.id+'" data-jenis="modal">🏠 Modal</button><button type="button" class="alt" data-clear="'+e.id+'">🗑 Hapus</button></div></div>';
+  el.insertAdjacentHTML('beforeend',c)});
+ el.querySelectorAll('button[data-clear]').forEach(function(b){b.addEventListener('click',function(){var err=pelaburBersih(b.getAttribute('data-clear'));if(err)alert('⚠ '+err)})});   /* v5.1f: bersih program tamat */
+ document.getElementById('pMod').textContent=rm2(mod);document.getElementById('pUntung').textContent=rm2(ub);document.getElementById('pBil').textContent=String(aktif);
+ el.querySelectorAll('button[data-pay]').forEach(function(b){b.addEventListener('click',function(){var id=b.getAttribute('data-pay'),j=b.getAttribute('data-jenis'),ai=document.getElementById('pAmt-'+id),ti=document.getElementById('pTar-'+id),tk=document.getElementById('pTick-'+id);var err=pelaburBayar(id,parseFloat(ai&&ai.value),j,ti&&ti.value,tk&&tk.checked);if(err)alert('⚠ '+err)})})}
+(function pelaburInit(){
+ if(!TERKUNCI)pelaburBacaKini();
+ document.getElementById('tabPelaburan').addEventListener('click',function(){tunjukTab('pelaburan')});
+ document.getElementById('pTempoh').addEventListener('change',function(){var v=document.getElementById('pTempoh').value,pb=document.getElementById('pBulan');pb.hidden=(v!=='c');ifv!=='c'});   /* v5.1f: tempoh fleksibel — nisbah dipersetujui bersama */   /* v5.1: contoh nisbah lalai 30/35/40 — ubah ikut perjanjian setiap pelabur */
+ document.getElementById('pMula').value=hariIni();
+ document.getElementById('fPelabur').addEventListener('submit',function(ev){ev.preventDefault();
+  var err=pelaburTambah({nama:document.getElementById('pNama').value,modal:parseFloat(document.getElementById('pModal').value),tempoh:(document.getElementById('pTempoh').value==='c')?parseFloat(document.getElementById('pBulan').value):+document.getElementById('pTempoh').value,nisbah:parseFloat(document.getElementById('pNisbah').value),mula:document.getElementById('pMula').value,buku:document.getElementById('pBuku').checked});
+  if(err){alert('⚠ '+err);return}
+  document.getElementById('fPelabur').reset();document.getElementById('pTempoh').value='3';document.getElementById('pBulan').hidden=true;document.getElementById('pNisbah').value='';document.getElementById('pMula').value=hariIni()});
+ pelaburPapar();
+})();
+(function(){try{var bh=document.getElementById('btnHub');if(bh)bh.addEventListener('click',function(ev){if(window.self!==window.top){ev.preventDefault();try{parent.postMessage({jenis:'tr-market-buka',ruang:'pintu'},'*')}catch(e){}}})}catch(e){}})();   /* v5.1h: dalam hub — 🏪 balik ke kad pintu via mesej (tiada hub-dalam-hub) */
 /* ---- SEMI-ONLINE ---- */
 $('srvUrl').value=localStorage.getItem(KSRV)||'';
 $('btnSimpanSrv').addEventListener('click',function(){
@@ -676,7 +761,19 @@ LOCKCFG=loadLock();
 (function boot(){
   var raw=localStorage.getItem(KUNCI);
   function muatBiasa(){try{var d=JSON.parse(raw||'[]');rekod=Array.isArray(d)?d:[]}catch(e){rekod=[]}}
-  if(LOCKCFG&&ADA_SUBTLE){TERKUNCI=true;tunjDlgKunci()}
+  async function cubaSesi(){   /* v5.1g: PIN sekali per sesi — peralihan TR Market↔Buku tak minta PIN semula; tutup app = sesi mati = PIN semula */
+    try{
+      var sv=JSON.parse(sessionStorage.getItem(KS)||'null');if(!sv||!sv.jwk)return false;
+      var k=await crypto.subtle.importKey('jwk',sv.jwk,{name:'AES-GCM'},true,['encrypt','decrypt']);
+      await decB64(k,LOCKCFG.iv,LOCKCFG.ct);
+      LOCKKEY=k;
+      var d=JSON.parse(localStorage.getItem(KUNCI)||'{}');
+      if(d&&d.v2){rekod=JSON.parse(await decB64(k,d.iv,d.ct))}
+      else{rekod=Array.isArray(d)?d:[]}
+      TERKUNCI=false;papar();return true;
+    }catch(e){try{sessionStorage.removeItem(KS)}catch(_){}return false}
+  }
+  if(LOCKCFG&&ADA_SUBTLE){TERKUNCI=true;cubaSesi().then(function(ok){if(!ok)tunjDlgKunci()})}
   else{if(LOCKCFG&&!ADA_SUBTLE){$('lockStatus').innerHTML='⚠ Persekitaran ini tiada WebCrypto — kunci tak aktif. Data di muat tak disulitkan.'}muatBiasa();papar()}
 })();
 function tunjDlgKunci(){
@@ -693,12 +790,12 @@ $('btnBuka').addEventListener('click',async function(){
     var d=JSON.parse(raw||'{}');
     if(d&&d.v2){rekod=JSON.parse(await decB64(k,d.iv,d.ct))}
     else{try{rekod=Array.isArray(d)?d:[]}catch(_){rekod=[]}}
-    TERKUNCI=false;$('dlgKunci').close();$('pinBuka').value='';msg.textContent='';
+    TERKUNCI=false;$('dlgKunci').close();$('pinBuka').value='';msg.textContent='';try{var jwk=await crypto.subtle.exportKey('jwk',k);sessionStorage.setItem(KS,JSON.stringify({jwk:jwk,at:Date.now()}))}catch(e){}
     papar();
   }catch(e){msg.textContent='✗ PIN salah. Terlupa? Guna "⬆ Pulih sandaran & buka" atau "Kosongkan & buka" di bawah.'}
 });
 $('dlgKunci').addEventListener('cancel',function(e){e.preventDefault()});
-$('btnKunciSekarang').addEventListener('click',function(){if(lockAktif()){TERKUNCI=true;LOCKKEY=null;rekod=[];$('fRekod').reset();papar();tunjDlgKunci()}});
+$('btnKunciSekarang').addEventListener('click',function(){if(lockAktif()){try{sessionStorage.removeItem(KS)}catch(e){}TERKUNCI=true;LOCKKEY=null;rekod=[];$('fRekod').reset();papar();tunjDlgKunci()}});   /* v5.1g: kunci manual = sesi kunci dibuang */
 $('btnLockOn').addEventListener('click',async function(){
   var st=$('lockStatus');
   if(!ADA_SUBTLE){st.textContent='⚠ WebCrypto tiada dalam persekitaran ini.';return}
@@ -734,13 +831,7 @@ $('btnLockOff').addEventListener('click',async function(){
     st.textContent='Kunci ditanggalkan — data kini tidak disulitkan.';
   }catch(e){st.textContent='✗ PIN salah.'}
 });
-(function idleWatch(){
-  var last=Date.now();
-  ['pointerdown','keydown'].forEach(function(ev){document.addEventListener(ev,function(){last=Date.now()},{passive:true})});
-  setInterval(function(){
-    if(lockAktif()&&!TERKUNCI&&Date.now()-last>600000){TERKUNCI=true;LOCKKEY=null;rekod=[];papar();tunjDlgKunci()}
-  },30000);
-})();
+/* v5.1f: auto-lock idle DIBUANG — PIN sekali semasa buka app sahaja; semasa guna tak berlock; buka semula (halaman baharu) = PIN semula. Kunci manual kekal (butang 🔒). */
 </script>
 <script>
 /* ---- v4.8 BUKU HUTANG · PIUTANG — register kredit, localStorage sahaja, sifar rangkaian ---- */
@@ -835,8 +926,8 @@ function tunjBayar(id){var e=null;hutang.forEach(function(x){if(x.id===id)e=x});
  document.getElementById('hBayarAmaun').value=b.toFixed(2);document.getElementById('hBayarTarikh').value=hariIni();
  document.getElementById('hBayarMsg').textContent='';document.getElementById('hBayarBuku').checked=false;bukaDlg('dlgBayar')}
 function tunjPenyata(nama){document.getElementById('penyataNama').textContent=nama;document.getElementById('penyataTxt').value=penyataText(nama);document.getElementById('penyataMsg').textContent='Salin dan tampal dalam WhatsApp.';bukaDlg('dlgPenyata')}
-function tunjukTab(h){var m=document.querySelector('main'),sk=document.getElementById('skHutang'),tb=document.getElementById('tabTunai'),th=document.getElementById('tabHutang');
- m.hidden=h;sk.hidden=!h;tb.className=h?'alt':'primary';th.className=h?'primary':'alt';if(h)hutangPapar()}
+function tunjukTab(x){var v=(x===true)?'hutang':(x===false)?'tunai':x;var m=document.querySelector('main'),sk=document.getElementById('skHutang'),sp=document.getElementById('skPelaburan'),tb=document.getElementById('tabTunai'),th=document.getElementById('tabHutang'),tp=document.getElementById('tabPelaburan');
+ m.hidden=(v!=='tunai');sk.hidden=(v!=='hutang');sp.hidden=(v!=='pelaburan');tb.className=(v==='tunai')?'primary':'alt';th.className=(v==='hutang')?'primary':'alt';tp.className=(v==='pelaburan')?'primary':'alt';if(v==='hutang')hutangPapar();if(v==='pelaburan')pelaburPapar()}
 (function hutangInit(){
  if(!TERKUNCI)hutangBacaKini();
  document.getElementById('tabTunai').addEventListener('click',function(){tunjukTab(false)});
